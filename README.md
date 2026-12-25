@@ -17,8 +17,11 @@ Program is `4096` bytes long, which means it ranges from `0x000` to `0xFFF`.
 
 ## Display
 
-The display is an array `[[u8; 64]; 32]` where each pixel is either 1 or 0.
-
+The display is an array `[[u8; 64]; 32]` where each pixel is either 1 or 0. Screen is a block in memory too, called `frame buffer`.
+Sprites are XORed onto the screen:
+- Sprite bit is 1 - pixel was off -> becomes on
+- Sprite bit is 1 - pixel was on -> becomes off
+- Sprite bit is 0 -> unchanged no matter what
 
 ## Instructions
 
