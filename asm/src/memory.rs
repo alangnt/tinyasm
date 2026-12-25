@@ -55,6 +55,7 @@ impl Memory {
     // as opcode
     pub fn read_two_bytes(&self, address: usize) -> Result<u16, MemoryError> {
         self.check_bounds(address)?;
+        self.check_bounds(address + 1)?;
 
         let opcode: u16 = u16::from_be_bytes([self.bytes[address], self.bytes[address + 1]]);
 
