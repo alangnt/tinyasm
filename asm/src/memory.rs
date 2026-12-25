@@ -40,4 +40,8 @@ impl Memory {
     pub fn read_byte(&self, address: usize) -> u8 {
         self.bytes[address]
     }
+
+    pub fn write_byte(&mut self, address: usize, byte: u8) {
+        self.bytes[address] = byte;
+    }
 }
