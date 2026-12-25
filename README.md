@@ -10,6 +10,16 @@
 - 16 8-bit (one byte) general-purpose variable registers numbered 0 through F hexadecimal, ie. 0 through 15 in decimal, called V0 through VF
 - VF is also used as a flag register; many instructions will set it to either 1 or 0 based on some rule, for example using it as a carry flag
 
+## Program
+
+Program starts at `0x200`, because addresses from `0x000` to `0x1FF` are reserved for the interpreter, where the font lives.
+Program is `4096` bytes long, which means it ranges from `0x000` to `0xFFF`.
+
 ## Display
 
 The display is an array `[[u8; 64]; 32]` where each pixel is either 1 or 0.
+
+
+## Instructions
+
+- `Dxyn`: the instruction that draws

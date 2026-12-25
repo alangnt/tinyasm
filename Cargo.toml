@@ -1,6 +1,18 @@
-[package]
-name = "tinyasm"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+resolver = "3"
+members = ["asm"]
 
-[dependencies]
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unstable_features = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+todo = "forbid"
+empty_loop = "forbid"
+infinite_loop = "deny"
+mem_forget = "deny"
+disallowed_methods = "allow"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
