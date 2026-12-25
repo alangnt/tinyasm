@@ -25,11 +25,19 @@ fn write_and_read_bytes() {
 }
 
 #[test]
-fn read_two_bytes() {}
+fn read_two_bytes() {
+    let mut memory = Memory::new();
+
+    let address: usize = 0x599;
+    let byte: u8 = 0xAB;
+
+    memory.write_byte(address, byte);
+    assert_eq!(memory.read_two_bytes(address), (byte, 0x00));
+}
 
 #[test]
 #[should_panic]
-fn out_of_bounds_access_throws() {
+fn write_at_last_address_throws() {
     let mut memory = Memory::new();
 
     let byte: u8 = 0xAB;
@@ -38,4 +46,15 @@ fn out_of_bounds_access_throws() {
 }
 
 #[test]
-fn read_two_bytes_at_last_address_throws() {}
+#[should_panic]
+fn read_byte_at_last_address_throws() {
+    let memory = Memory::new();
+    memory.read_byte(MEMORY_SIZE);
+}
+
+#[test]
+#[should_panic]
+fn read_two_bytes_at_last_address_throws() {
+    let memory = Memory::new();
+    memory.read_two_bytes(MEMORY_SIZE);
+}
