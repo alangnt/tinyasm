@@ -1,4 +1,4 @@
-pub const MEMORY_SIZE: u16 = 4096;
+pub const MEMORY_SIZE: usize = 4096;
 const START_ADDRESS: u16 = 0x200;
 
 const CHAR_HEIGHT: usize = 5;
@@ -24,12 +24,12 @@ pub const DEFAULT_CHAR_SET: [u8; CHAR_HEIGHT * NUM_KEYS] = [
 
 #[derive(Debug)]
 pub struct Memory {
-    bytes: Vec<u8>,
+    bytes: [u8; MEMORY_SIZE],
 }
 
 impl Memory {
     pub fn new() -> Self {
-        let mut bytes = vec![0x00_u8; usize::from(MEMORY_SIZE)];
+        let mut bytes = [0x00_u8; MEMORY_SIZE];
         for index in 0..DEFAULT_CHAR_SET.len() {
             bytes[index] = DEFAULT_CHAR_SET[index];
         }
