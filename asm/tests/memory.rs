@@ -31,12 +31,17 @@ fn read_two_bytes() {
     let mut memory = Memory::new();
 
     let address: usize = 0x599;
-    let byte: u8 = 0xAB;
 
-    let result = memory.write_byte(address, byte);
+    let first_byte: u8 = 0x01;
+    let second_byte: u8 = 0xAB;
+
+    let result = memory.write_byte(address, first_byte);
     assert_eq!(result, Ok(()));
 
-    assert_eq!(memory.read_two_bytes(address), Ok((byte, 0x00)));
+    let result = memory.write_byte(address + 1, second_byte);
+    assert_eq!(result, Ok(()));
+
+    assert_eq!(memory.read_two_bytes(address), Ok(0x01AB));
 }
 
 #[test]
@@ -50,7 +55,7 @@ fn write_at_last_address_throws() {
 }
 
 #[test]
-fn read_byte_at_last_address_throws() {
+fn read_byte_at_memory_size_throws() {
     let memory = Memory::new();
 
     let result = memory.read_byte(MEMORY_SIZE);
@@ -61,6 +66,6 @@ fn read_byte_at_last_address_throws() {
 fn read_two_bytes_at_last_address_throws() {
     let memory = Memory::new();
 
-    let result = memory.read_two_bytes(MEMORY_SIZE);
-    assert_eq!(result, Err(MemoryError::OutOfBounds(MEMORY_SIZE)))
+    let result = memory.read_two_bytes(0xFFFF);
+    assert_eq!(result, Err(MemoryError::OutOfBounds(0xFFFF)))
 }
