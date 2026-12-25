@@ -28,7 +28,14 @@ fn write_and_read_bytes() {
 fn read_two_bytes() {}
 
 #[test]
-fn out_of_bounds_access_throws() {}
+#[should_panic]
+fn out_of_bounds_access_throws() {
+    let mut memory = Memory::new();
+
+    let byte: u8 = 0xAB;
+
+    memory.write_byte(MEMORY_SIZE, byte);
+}
 
 #[test]
 fn read_two_bytes_at_last_address_throws() {}
