@@ -52,13 +52,13 @@ impl Memory {
         Ok(self.bytes[address])
     }
 
-    pub fn read_two_bytes(&self, address: usize) -> Result<(u8, u8), MemoryError> {
+    // as opcode
+    pub fn read_two_bytes(&self, address: usize) -> Result<u16, MemoryError> {
         self.check_bounds(address)?;
 
-        let first_byte = self.bytes[address];
-        let second_byte = self.bytes[address + 1];
+        let opcode: u16 = u16::from_be_bytes([self.bytes[address], self.bytes[address + 1]]);
 
-        Ok((first_byte, second_byte))
+        Ok(opcode)
     }
 
     pub fn write_byte(&mut self, address: usize, byte: u8) -> Result<(), MemoryError> {
