@@ -1,9 +1,9 @@
-const MEMORY_SIZE: u16 = 4096;
+pub const MEMORY_SIZE: u16 = 4096;
 const START_ADDRESS: u16 = 0x200;
 
 const CHAR_HEIGHT: usize = 5;
 const NUM_KEYS: usize = 16;
-const CHARACTERS: [u8; CHAR_HEIGHT * NUM_KEYS] = [
+pub const DEFAULT_CHAR_SET: [u8; CHAR_HEIGHT * NUM_KEYS] = [
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
@@ -22,4 +22,21 @@ const CHARACTERS: [u8; CHAR_HEIGHT * NUM_KEYS] = [
     0xF0, 0x80, 0xF0, 0x80, 0x80, // F
 ];
 
-pub struct Memory {}
+pub struct Memory {
+    bytes: Vec<u8>,
+}
+
+impl Memory {
+    pub fn new() -> Self {
+        let mut bytes = vec![0x00_u8; usize::from(MEMORY_SIZE)];
+        for index in 0..DEFAULT_CHAR_SET.len() {
+            bytes[index] = DEFAULT_CHAR_SET[index];
+        }
+
+        Self { bytes }
+    }
+
+    pub fn read_byte(&self, address: usize) -> u8 {
+        self.bytes[address]
+    }
+}
