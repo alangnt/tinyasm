@@ -13,6 +13,10 @@ impl Display {
         }
     }
 
+    pub fn clear(&mut self) {
+        self.pixels = [[0_u8; SCREEN_WIDTH]; SCREEN_HEIGHT];
+    }
+
     fn wrap_positions(&self, x: usize, y: usize) -> (usize, usize) {
         let mut position_x = x;
         let mut position_y = y;
