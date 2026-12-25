@@ -41,6 +41,13 @@ impl Memory {
         self.bytes[address]
     }
 
+    pub fn read_two_bytes(&self, address: usize) -> (u8, u8) {
+        let first_byte = self.bytes[address];
+        let second_byte = self.bytes[address + 1];
+
+        (first_byte, second_byte)
+    }
+
     pub fn write_byte(&mut self, address: usize, byte: u8) {
         self.bytes[address] = byte;
     }
