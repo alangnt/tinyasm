@@ -1,4 +1,4 @@
-use std::fmt;
+use crate::MemoryError;
 
 pub const MEMORY_SIZE: usize = 4096;
 const START_ADDRESS: u16 = 0x200;
@@ -23,21 +23,6 @@ pub const DEFAULT_CHAR_SET: [u8; CHAR_HEIGHT * NUM_KEYS] = [
     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
     0xF0, 0x80, 0xF0, 0x80, 0x80, // F
 ];
-
-#[derive(Debug, PartialEq)]
-pub enum MemoryError {
-    OutOfBounds(usize),
-}
-
-impl fmt::Display for MemoryError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match &self {
-            MemoryError::OutOfBounds(address) => {
-                write!(f, "index out of bounds at address {:#06X}", address)
-            }
-        }
-    }
-}
 
 #[derive(Debug, PartialEq)]
 pub struct Memory {
