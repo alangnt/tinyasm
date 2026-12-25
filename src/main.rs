@@ -89,12 +89,26 @@ impl Display for Screen {
     }
 }
 
+#[derive(Debug)]
+struct Machine {
+    font: Font,
+    screen: Screen,
+}
+
+impl Machine {
+    pub fn new() -> Self {
+        Self {
+            font: Font::new(),
+            screen: Screen::new(),
+        }
+    }
+}
+
 fn main() {
-    let font = Font::new();
+    let machine = Machine::new();
 
     let index_list = vec![0x00];
-    font.display_characters(index_list);
+    machine.font.display_characters(index_list);
 
-    let screen = Screen::new();
-    println!("{}", screen);
+    println!("{}", machine.screen);
 }
