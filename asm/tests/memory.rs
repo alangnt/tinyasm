@@ -1,15 +1,15 @@
-use tinyasm::{DEFAULT_CHAR_SET, MEMORY_SIZE, Memory};
+use tinyasm::{DEFAULT_CHAR_SET, MEMORY_SIZE, Memory, MemoryError};
 
 #[test]
 fn ctor_creates_clear_memory() {
     let memory = Memory::new();
 
     for index in 0..DEFAULT_CHAR_SET.len() {
-        assert_eq!(memory.read_byte(index), DEFAULT_CHAR_SET[index]);
+        assert_eq!(memory.read_byte(index), Ok(DEFAULT_CHAR_SET[index]));
     }
 
     for index in DEFAULT_CHAR_SET.len()..usize::from(MEMORY_SIZE) {
-        assert_eq!(memory.read_byte(index), 0);
+        assert_eq!(memory.read_byte(index), Ok(0));
     }
 }
 
@@ -20,8 +20,10 @@ fn write_and_read_bytes() {
     let address: usize = 0x599;
     let byte: u8 = 0xAB;
 
-    memory.write_byte(address, byte);
-    assert_eq!(memory.read_byte(address), byte);
+    let result = memory.write_byte(address, byte);
+    assert_eq!(result, Ok(()));
+
+    assert_eq!(memory.read_byte(address), Ok(byte));
 }
 
 #[test]
@@ -31,30 +33,34 @@ fn read_two_bytes() {
     let address: usize = 0x599;
     let byte: u8 = 0xAB;
 
-    memory.write_byte(address, byte);
-    assert_eq!(memory.read_two_bytes(address), (byte, 0x00));
+    let result = memory.write_byte(address, byte);
+    assert_eq!(result, Ok(()));
+
+    assert_eq!(memory.read_two_bytes(address), Ok((byte, 0x00)));
 }
 
 #[test]
-#[should_panic]
 fn write_at_last_address_throws() {
     let mut memory = Memory::new();
 
     let byte: u8 = 0xAB;
 
-    memory.write_byte(MEMORY_SIZE, byte);
+    let result = memory.write_byte(MEMORY_SIZE, byte);
+    assert_eq!(result, Err(MemoryError::OutOfBounds(MEMORY_SIZE)))
 }
 
 #[test]
-#[should_panic]
 fn read_byte_at_last_address_throws() {
     let memory = Memory::new();
-    memory.read_byte(MEMORY_SIZE);
+
+    let result = memory.read_byte(MEMORY_SIZE);
+    assert_eq!(result, Err(MemoryError::OutOfBounds(MEMORY_SIZE)))
 }
 
 #[test]
-#[should_panic]
 fn read_two_bytes_at_last_address_throws() {
     let memory = Memory::new();
-    memory.read_two_bytes(MEMORY_SIZE);
+
+    let result = memory.read_two_bytes(MEMORY_SIZE);
+    assert_eq!(result, Err(MemoryError::OutOfBounds(MEMORY_SIZE)))
 }
