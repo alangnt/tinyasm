@@ -18,35 +18,8 @@ impl Display {
     }
 
     fn wrap_positions(&self, x: isize, y: isize) -> (usize, usize) {
-        let mut position_x = x;
-        let mut position_y = y;
-
-        let screen_width: isize = SCREEN_WIDTH as isize;
-        let screen_height: isize = SCREEN_HEIGHT as isize;
-
-        if position_x < 0 {
-            // Case x is negative
-            while position_x < 0 {
-                position_x = screen_width + position_x;
-            }
-        } else if position_x >= screen_width {
-            // Case x is more than screen width
-            while position_x >= screen_width {
-                position_x = position_x - screen_width;
-            }
-        }
-
-        if position_y < 0 {
-            // Case y is negative
-            while position_y < 0 {
-                position_y = screen_height + position_y;
-            }
-        } else if position_y >= screen_height {
-            // Case y is more than screen height
-            while position_y >= screen_height {
-                position_y = position_y - screen_height;
-            }
-        }
+        let position_x = x.rem_euclid(SCREEN_WIDTH as isize);
+        let position_y = y.rem_euclid(SCREEN_HEIGHT as isize);
 
         (position_x as usize, position_y as usize)
     }
