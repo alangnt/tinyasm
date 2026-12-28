@@ -17,20 +17,7 @@ impl Display {
         self.pixels = [[0_u8; SCREEN_WIDTH]; SCREEN_HEIGHT];
     }
 
-    fn wrap_positions(&self, x: usize, y: usize) -> (usize, usize) {
-        let mut position_x = x;
-        let mut position_y = y;
-
-        while position_x >= SCREEN_WIDTH {
-            position_x = position_x - SCREEN_WIDTH;
-        }
-        while position_y >= SCREEN_HEIGHT {
-            position_y = position_y - SCREEN_HEIGHT;
-        }
-
-        (position_x, position_y)
-    }
-    fn wrap_i_positions(&self, x: isize, y: isize) -> (usize, usize) {
+    fn wrap_positions(&self, x: isize, y: isize) -> (usize, usize) {
         let mut position_x = x;
         let mut position_y = y;
 
@@ -65,18 +52,48 @@ impl Display {
     }
 
     pub fn is_pixel_set(&self, x: usize, y: usize) -> bool {
-        let (x, y) = self.wrap_positions(x, y);
+        let (x, y) = self.wrap_positions(x as isize, y as isize);
 
         self.pixels[y][x] == 1
     }
 
     pub fn set_pixel(&mut self, x: isize, y: isize, on: bool) {
-        let (x, y) = self.wrap_i_positions(x, y);
+        let (x, y) = self.wrap_positions(x, y);
 
         let is_on = self.is_pixel_set(x, y);
 
         if on {
             self.pixels[y][x] = if is_on { 0x00 } else { 0x01 }
         }
+    }
+
+    pub fn draw_sprite(&mut self, x: usize, y: usize, sprite: &Vec<u8>) -> bool {
+        let mut collision: bool = false;
+
+        let mut position_x = x;
+        let mut position_y = y;
+
+        for row in sprite {
+            for pixel in 0..8 {
+                let on: bool = row & (1 << 7 - pixel) != 0;
+
+                if self.is_pixel_set(position_x, position_y) && on {
+                    collision = true
+                }
+
+                let isize_x = position_x as isize;
+                let isize_y = position_y as isize;
+
+                self.set_pixel(isize_x, isize_y, on);
+
+                // Move on the X-axis
+                (position_x, position_y) = self.wrap_positions(isize_x + 1, isize_y);
+            }
+
+            // Move on the Y-axis
+            (position_x, position_y) = self.wrap_positions(x as isize, (position_y as isize) + 1);
+        }
+
+        collision
     }
 }
