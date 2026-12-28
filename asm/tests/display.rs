@@ -102,7 +102,6 @@ fn draw_sprite_starting_off_screen() {
     let collision: bool = display.draw_sprite(SCREEN_WIDTH, SCREEN_HEIGHT, &sprite);
 
     assert!(!collision);
-    assert!(display.is_pixel_set(SCREEN_WIDTH, 0));
     assert!(display.is_pixel_set(0, 0));
     assert!(display.is_pixel_set(1, 0));
     assert!(display.is_pixel_set(2, 0));

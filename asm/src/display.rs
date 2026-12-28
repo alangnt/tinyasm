@@ -75,7 +75,7 @@ impl Display {
 
         for row in sprite {
             for pixel in 0..8 {
-                let on: bool = row & (1 << 7 - pixel) != 0;
+                let on: bool = row & 1 << (7 - pixel) != 0;
 
                 if self.is_pixel_set(position_x, position_y) && on {
                     collision = true
