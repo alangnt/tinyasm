@@ -23,7 +23,10 @@ fn set_and_check_pixel() {
 fn set_pixel_wraps_around() {
     let mut display = Display::new();
 
-    display.set_pixel(SCREEN_WIDTH + 1, SCREEN_HEIGHT + 2, true);
+    let screen_width: isize = SCREEN_WIDTH as isize;
+    let screen_height: isize = SCREEN_HEIGHT as isize;
+
+    display.set_pixel(screen_width + 1, screen_height + 2, true);
     assert_eq!(display.is_pixel_set(1, 2), true);
 }
 
@@ -44,7 +47,15 @@ fn clear_resets_all_pixels() {
 }
 
 #[test]
-fn set_pixel_wraps_negative_coordinates() {}
+fn set_pixel_wraps_negative_coordinates() {
+    let mut display = Display::new();
+
+    display.set_pixel(-1, -1, true);
+    assert_eq!(
+        display.is_pixel_set(SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1),
+        true
+    );
+}
 
 #[test]
 fn draw_sprite_without_collision() {}
