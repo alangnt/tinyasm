@@ -4,7 +4,7 @@ pub const MEMORY_SIZE: usize = 4096;
 const START_ADDRESS: u16 = 0x200;
 
 const CHAR_HEIGHT: usize = 5;
-const NUM_KEYS: usize = 16;
+pub const NUM_KEYS: usize = 16;
 pub const DEFAULT_CHAR_SET: [u8; CHAR_HEIGHT * NUM_KEYS] = [
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
