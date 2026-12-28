@@ -16,7 +16,7 @@ fn set_and_check_pixel() {
     let mut display = Display::new();
 
     display.set_pixel(2, 3, true);
-    assert_eq!(display.is_pixel_set(2, 3), true);
+    assert!(display.is_pixel_set(2, 3));
 }
 
 #[test]
@@ -27,7 +27,7 @@ fn set_pixel_wraps_around() {
     let screen_height: isize = SCREEN_HEIGHT as isize;
 
     display.set_pixel(screen_width + 1, screen_height + 2, true);
-    assert_eq!(display.is_pixel_set(1, 2), true);
+    assert!(display.is_pixel_set(1, 2));
 }
 
 #[test]
@@ -51,14 +51,29 @@ fn set_pixel_wraps_negative_coordinates() {
     let mut display = Display::new();
 
     display.set_pixel(-1, -1, true);
-    assert_eq!(
-        display.is_pixel_set(SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1),
-        true
-    );
+    assert!(display.is_pixel_set(SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1));
 }
 
 #[test]
-fn draw_sprite_without_collision() {}
+fn draw_sprite_without_collision() {
+    let mut display = Display::new();
+    let sprite: Vec<u8> = vec![0b11110000, 0b00001111];
+
+    let collision: bool = display.draw_sprite(0, 0, &sprite);
+
+    assert!(!collision);
+    assert!(display.is_pixel_set(0, 0));
+    assert!(display.is_pixel_set(7, 1));
+}
 
 #[test]
-fn draw_sprite_with_collision() {}
+fn draw_sprite_with_collision() {
+    let mut display = Display::new();
+    let sprite: Vec<u8> = vec![0b11110000, 0b00001111];
+
+    let _ = display.draw_sprite(0, 0, &sprite);
+    let collision: bool = display.draw_sprite(0, 0, &sprite);
+
+    assert!(collision);
+    assert!(!display.is_pixel_set(0, 0));
+}
