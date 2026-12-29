@@ -25,4 +25,14 @@ Sprites are XORed onto the screen:
 
 ## Instructions
 
+- `00E0`: Clears the screen
+- `6xkk`: 6AFA - 6 A FA - Put FA into VA (in a CPU that goes from V0 to VF)
+- `7xkk`
+- `Annn`: A22A - A 22A - Set I to memory address 22A 
 - `Dxyn`: the instruction that draws
+
+### Instructions family
+
+- `6`: Load
+- `7`:
+- `A`: Set I
