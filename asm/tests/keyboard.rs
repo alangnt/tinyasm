@@ -35,3 +35,20 @@ fn out_of_range_key_throws() {
         Err(MemoryError::OutOfBounds(NUM_KEYS))
     );
 }
+
+#[test]
+fn last_pressed_clears_when_key_released() {
+    let mut keyboard = Keyboard::new();
+    let key: usize = 5;
+
+    let result = keyboard.set_key_state(key, true);
+    assert_eq!(result, Ok(()));
+
+    assert!(keyboard.last_pressed().is_some());
+    assert_eq!(keyboard.last_pressed().is_some_and(|k| k == key), true);
+
+    let result = keyboard.set_key_state(key, false);
+    assert_eq!(result, Ok(()));
+
+    assert!(keyboard.last_pressed().is_none());
+}
