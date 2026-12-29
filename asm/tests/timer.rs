@@ -41,3 +41,15 @@ fn sound_timer_decrements_and_triggers_beep() {
     timer.tick_60hz();
     assert!(!timer.beep());
 }
+
+#[test]
+fn setting_values_works() {
+    let mut timer = Timer::new();
+
+    timer.set_delay(120);
+    timer.set_sound(60);
+
+    assert_eq!(timer.delay(), 120);
+    assert_eq!(timer.sound(), 60);
+    assert!(timer.beep());
+}
