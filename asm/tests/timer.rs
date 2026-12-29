@@ -6,7 +6,7 @@ fn delay_timer_decreases() {
 
     timer.set_delay(5);
 
-    for i in 0..4 {
+    for _ in 0..4 {
         timer.tick_60hz();
     }
 
@@ -19,7 +19,7 @@ fn delay_timer_stops_at_zero() {
 
     timer.set_delay(5);
 
-    for i in 0..50 {
+    for _ in 0..50 {
         timer.tick_60hz();
     }
 
