@@ -1,7 +1,7 @@
 use crate::MemoryError;
 
 pub const MEMORY_SIZE: usize = 4096;
-const START_ADDRESS: u16 = 0x200;
+pub const START_ADDRESS: u16 = 0x200;
 
 const CHAR_HEIGHT: usize = 5;
 pub const NUM_KEYS: usize = 16;
