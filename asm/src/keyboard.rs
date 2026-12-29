@@ -25,10 +25,10 @@ impl Keyboard {
         Ok(self.pressed[key])
     }
 
-    pub fn set_key_state(&mut self, key: usize, state: bool) -> Result<(), MemoryError> {
+    pub fn set_key_state(&mut self, key: usize, pressed: bool) -> Result<(), MemoryError> {
         self.check_bounds(key)?;
 
-        self.pressed[key] = state;
+        self.pressed[key] = pressed;
 
         Ok(())
     }
