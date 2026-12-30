@@ -46,6 +46,13 @@ impl Memory {
         }
     }
 
+    pub fn subspan(&self, start: u16, span: u16) -> &[u8] {
+        let start = usize::from(start).min(self.bytes.len());
+        let end = (start + usize::from(span)).min(self.bytes.len());
+
+        &self.bytes[start..end]
+    }
+
     pub fn read_byte(&self, address: usize) -> Result<u8, MemoryError> {
         self.check_bounds(address)?;
 

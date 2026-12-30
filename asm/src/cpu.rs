@@ -66,6 +66,14 @@ impl Cpu {
         opcode & 0x0FFF
     }
 
+    fn get_opcode_xyn(&self, opcode: u16) -> (usize, usize, u16) {
+        let x = usize::from((opcode >> 8) & 0xF);
+        let y = usize::from((opcode >> 4) & 0xF);
+        let n = opcode & 0xF;
+
+        (x, y, n)
+    }
+
     fn execute_0(&mut self, opcode: u16) {
         match opcode {
             0x00E0 => self.display.clear(),
@@ -92,6 +100,16 @@ impl Cpu {
         self.i = address;
     }
 
+    fn execute_d(&mut self, opcode: u16) {
+        let (x, y, n) = self.get_opcode_xyn(opcode);
+        let sprite = self.memory.subspan(self.i, n);
+
+        let collision =
+            self.display
+                .draw_sprite(usize::from(self.v[x]), usize::from(self.v[y]), sprite);
+        self.v[0xF] = u8::from(collision);
+    }
+
     pub fn execute(&mut self) -> Result<(), MemoryError> {
         let opcode = self.memory.read_two_bytes(usize::from(self.pc))?;
         self.pc = self.pc + 2;
@@ -103,6 +121,8 @@ impl Cpu {
             0x6000 => self.execute_6(opcode),
             0x7000 => self.execute_7(opcode),
             0xA000 => self.execute_a(opcode),
+            0xD000 => self.execute_d(opcode),
+
             _ => return Ok(()),
         }
 

@@ -40,31 +40,23 @@ impl Display {
         }
     }
 
-    pub fn draw_sprite(&mut self, x: usize, y: usize, sprite: &Vec<u8>) -> bool {
+    pub fn draw_sprite(&mut self, x: usize, y: usize, sprite: &[u8]) -> bool {
+        let start_x = x % SCREEN_WIDTH;
+        let start_y = y % SCREEN_HEIGHT;
         let mut collision: bool = false;
 
-        let mut position_x = x;
-        let mut position_y = y;
-
-        for row in sprite {
-            for pixel in 0..8 {
-                let on: bool = row & 1 << (7 - pixel) != 0;
-
-                if self.is_pixel_set(position_x, position_y) && on {
-                    collision = true
+        for (row, byte) in sprite.iter().enumerate() {
+            for col in 0..8 {
+                if byte & (0x80 >> col) == 0 {
+                    continue; // 0 bits never change the screen
                 }
 
-                let isize_x = position_x as isize;
-                let isize_y = position_y as isize;
+                let position_x = (start_x + col) % SCREEN_WIDTH;
+                let position_y = (start_y + row) % SCREEN_HEIGHT;
 
-                self.set_pixel(isize_x, isize_y, on);
-
-                // Move on the X-axis
-                (position_x, position_y) = self.wrap_positions(isize_x + 1, isize_y);
+                collision |= self.is_pixel_set(position_x, position_y);
+                self.set_pixel(position_x as isize, position_y as isize, true);
             }
-
-            // Move on the Y-axis
-            (position_x, position_y) = self.wrap_positions(x as isize, (position_y as isize) + 1);
         }
 
         collision
