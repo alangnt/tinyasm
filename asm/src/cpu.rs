@@ -85,6 +85,20 @@ impl Cpu {
         self.pc = opcode & 0x0FFF;
     }
 
+    fn execute_3(&mut self, opcode: u16) {
+        let (index, byte) = self.get_opcode_index_and_byte(opcode);
+        if self.v[usize::from(index)] == byte {
+            self.pc += 2;
+        }
+    }
+
+    fn execute_4(&mut self, opcode: u16) {
+        let (index, byte) = self.get_opcode_index_and_byte(opcode);
+        if self.v[usize::from(index)] != byte {
+            self.pc += 2;
+        }
+    }
+
     fn execute_6(&mut self, opcode: u16) {
         let (index, byte) = self.get_opcode_index_and_byte(opcode);
         self.v[usize::from(index)] = byte;
@@ -118,6 +132,8 @@ impl Cpu {
         match opcode & 0xF000 {
             0x0000 => self.execute_0(opcode),
             0x1000 => self.execute_1(opcode),
+            0x3000 => self.execute_3(opcode),
+            0x4000 => self.execute_4(opcode),
             0x6000 => self.execute_6(opcode),
             0x7000 => self.execute_7(opcode),
             0xA000 => self.execute_a(opcode),

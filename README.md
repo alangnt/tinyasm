@@ -26,16 +26,20 @@ Sprites are XORed onto the screen:
 ## Instructions
 
 - `00E0`: Clears the screen
-- `1nnn`: 1Set PC to NNN
+- `1nnn`: 1A22 - 1 A22 - Set PC to NNN
+- `3xnn`: 322A - 3 2 2A - Skip one instruction if VX is **equal** to NN
+- `4xnn`: 422A - 4 2 2A - Skip one instruction if VX is **not equal** to NN
 - `6xkk`: 6AFA - 6 A FA - Put FA into VA (in a CPU that goes from V0 to VF)
 - `7xkk`: 7AAB - 7 A AB - Add AB to VA
 - `Annn`: A22A - A 22A - Set I to memory address 22A 
-- `Dxyn`: D01F - D 0 1 F - V0 holds the left edge, V1 holds the top, sprite is F (15) rows tall
+- `Dxyn`: D01F - D 0 1 F - VX holds the left edge, VY holds the top, sprite is F (15) rows tall
 
 ### Instructions family
 
 - `0`: Clear
 - `1`: Jump
+- `3`: Skip if equal
+- `4`: Skip if not equal
 - `6`: Load
 - `7`: Add
 - `A`: Set I
