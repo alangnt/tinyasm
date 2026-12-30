@@ -99,6 +99,13 @@ impl Cpu {
         }
     }
 
+    fn execute_5(&mut self, opcode: u16) {
+        let (x, y, _) = self.get_opcode_xyn(opcode);
+        if self.v[x] == self.v[y] {
+            self.pc += 2;
+        }
+    }
+
     fn execute_6(&mut self, opcode: u16) {
         let (index, byte) = self.get_opcode_index_and_byte(opcode);
         self.v[usize::from(index)] = byte;
@@ -107,6 +114,13 @@ impl Cpu {
     fn execute_7(&mut self, opcode: u16) {
         let (index, byte) = self.get_opcode_index_and_byte(opcode);
         self.v[usize::from(index)] = self.v[usize::from(index)].wrapping_add(byte);
+    }
+
+    fn execute_9(&mut self, opcode: u16) {
+        let (x, y, _) = self.get_opcode_xyn(opcode);
+        if self.v[x] != self.v[y] {
+            self.pc += 2;
+        }
     }
 
     fn execute_a(&mut self, opcode: u16) {
@@ -134,8 +148,10 @@ impl Cpu {
             0x1000 => self.execute_1(opcode),
             0x3000 => self.execute_3(opcode),
             0x4000 => self.execute_4(opcode),
+            0x5000 => self.execute_5(opcode),
             0x6000 => self.execute_6(opcode),
             0x7000 => self.execute_7(opcode),
+            0x9000 => self.execute_9(opcode),
             0xA000 => self.execute_a(opcode),
             0xD000 => self.execute_d(opcode),
 
