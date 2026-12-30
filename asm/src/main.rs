@@ -1,7 +1,7 @@
 use tinyasm::{Cpu, START_ADDRESS};
 
 fn main() -> Result<(), std::io::Error> {
-    let bytes = std::fs::read("IBM Logo.ch8")?;
+    let bytes = std::fs::read("programs/IBM Logo.ch8")?;
 
     let mut cpu = Cpu::new();
 
