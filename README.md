@@ -30,7 +30,7 @@ Sprites are XORed onto the screen:
 - `6xkk`: 6AFA - 6 A FA - Put FA into VA (in a CPU that goes from V0 to VF)
 - `7xkk`: 7AAB - 7 A AB - Add AB to VA
 - `Annn`: A22A - A 22A - Set I to memory address 22A 
-- `Dxyn`: the instruction that draws
+- `Dxyn`: D01F - D 0 1 F - V0 holds the left edge, V1 holds the top, sprite is F (15) rows tall
 
 ### Instructions family
 
@@ -39,3 +39,4 @@ Sprites are XORed onto the screen:
 - `6`: Load
 - `7`: Add
 - `A`: Set I
+- `D`: Draw
