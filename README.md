@@ -30,10 +30,10 @@ Sprites are XORed onto the screen:
 - `3xnn`: 322A - 3 2 2A - Skip one instruction if VX is **equal** to NN
 - `4xnn`: 422A - 4 2 2A - Skip one instruction if VX is **not equal** to NN
 - `5xy0`: 5540 - 5 5 4 0 - Skip one instruction if VX is **equal** to VY
-- `6xnn`: 6AFA - 6 A FA - Put FA into VA (in a CPU that goes from V0 to VF)
-- `7xnn`: 7AAB - 7 A AB - Add AB to VA
+- `6xnn`: 6AFA - 6 A FA - Put NN into VX
+- `7xnn`: 7AAB - 7 A AB - Add NN to VX
 - `9xy0`: 9540 - 9 5 4 0 - Skip one instruction if VX is **not equal** to VY
-- `Annn`: A22A - A 22A - Set I to memory address 22A 
+- `Annn`: A22A - A 22A - Set I to memory address NNN 
 - `Dxyn`: D01F - D 0 1 F - VX holds the left edge, VY holds the top, sprite is F (15) rows tall
 
 ### Instructions family
