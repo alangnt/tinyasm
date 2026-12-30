@@ -28,7 +28,7 @@ Sprites are XORed onto the screen:
 - `00E0`: Clears the screen
 - `1nnn`: 1Set PC to NNN
 - `6xkk`: 6AFA - 6 A FA - Put FA into VA (in a CPU that goes from V0 to VF)
-- `7xkk`
+- `7xkk`: 7AAB - 7 A AB - Add AB to VA
 - `Annn`: A22A - A 22A - Set I to memory address 22A 
 - `Dxyn`: the instruction that draws
 
@@ -37,5 +37,5 @@ Sprites are XORed onto the screen:
 - `0`: Clear
 - `1`: Jump
 - `6`: Load
-- `7`:
+- `7`: Add
 - `A`: Set I
