@@ -51,8 +51,19 @@ impl Cpu {
         self.i
     }
 
-    pub fn registers(&self) -> [u8; NUM_CPU_STACK] {
-        self.stack
+    pub fn registers(&self) -> [u8; NUM_CPU_REGISTERS] {
+        self.v
+    }
+
+    fn get_opcode_index_and_byte(&self, opcode: u16) -> (u16, u8) {
+        let index = (opcode >> 8) & 0xF;
+        let byte = (opcode & 0xFF) as u8;
+
+        (index, byte)
+    }
+
+    fn get_opcode_address(&self, opcode: u16) -> u16 {
+        opcode & 0x0FFF
     }
 
     fn execute_0(&mut self, opcode: u16) {
@@ -66,6 +77,21 @@ impl Cpu {
         self.pc = opcode & 0x0FFF;
     }
 
+    fn execute_6(&mut self, opcode: u16) {
+        let (index, byte) = self.get_opcode_index_and_byte(opcode);
+        self.v[usize::from(index)] = byte;
+    }
+
+    fn execute_7(&mut self, opcode: u16) {
+        let (index, byte) = self.get_opcode_index_and_byte(opcode);
+        self.v[usize::from(index)] = self.v[usize::from(index)].wrapping_add(byte);
+    }
+
+    fn execute_a(&mut self, opcode: u16) {
+        let address = self.get_opcode_address(opcode);
+        self.i = address;
+    }
+
     pub fn execute(&mut self) -> Result<(), MemoryError> {
         let opcode = self.memory.read_two_bytes(usize::from(self.pc))?;
         self.pc = self.pc + 2;
@@ -74,6 +100,9 @@ impl Cpu {
         match opcode & 0xF000 {
             0x0000 => self.execute_0(opcode),
             0x1000 => self.execute_1(opcode),
+            0x6000 => self.execute_6(opcode),
+            0x7000 => self.execute_7(opcode),
+            0xA000 => self.execute_a(opcode),
             _ => return Ok(()),
         }
 
