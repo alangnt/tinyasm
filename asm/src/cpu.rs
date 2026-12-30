@@ -8,7 +8,7 @@ pub struct Cpu {
     pc: u16,
     sp: u16,
     i: u16,
-    stack: [u8; NUM_CPU_STACK],
+    stack: [u16; NUM_CPU_STACK],
     v: [u8; NUM_CPU_REGISTERS],
 
     pub memory: Memory,
@@ -24,7 +24,7 @@ impl Cpu {
             pc: START_ADDRESS,
             sp: 0x0000,
             i: 0x0000,
-            stack: [0_u8; NUM_CPU_STACK],
+            stack: [0_u16; NUM_CPU_STACK],
             v: [0_u8; NUM_CPU_REGISTERS],
 
             memory: Memory::new(),
@@ -39,7 +39,7 @@ impl Cpu {
         self.pc = START_ADDRESS;
         self.sp = 0x0000;
         self.i = 0x0000;
-        self.stack = [0_u8; NUM_CPU_STACK];
+        self.stack = [0_u16; NUM_CPU_STACK];
         self.v = [0_u8; NUM_CPU_REGISTERS];
     }
 
