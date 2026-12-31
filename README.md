@@ -30,21 +30,9 @@ Sprites are XORed onto the screen:
 - `3xnn`: 322A - 3 2 2A - Skip one instruction if VX is **equal** to NN
 - `4xnn`: 422A - 4 2 2A - Skip one instruction if VX is **not equal** to NN
 - `5xy0`: 5540 - 5 5 4 0 - Skip one instruction if VX is **equal** to VY
-- `6xnn`: 6AFA - 6 A FA - Put NN into VX
+- `6xnn`: 6AFA - 6 A FA - Set VX to NN
 - `7xnn`: 7AAB - 7 A AB - Add NN to VX
+- `8xy0`: 8AB0 - 8 A A 0 - Set VX to VY
 - `9xy0`: 9540 - 9 5 4 0 - Skip one instruction if VX is **not equal** to VY
 - `Annn`: A22A - A 22A - Set I to memory address NNN 
 - `Dxyn`: D01F - D 0 1 F - VX holds the left edge, VY holds the top, sprite is F (15) rows tall
-
-### Instructions family
-
-- `0`: Clear
-- `1`: Jump
-- `3`: Skip if VX equal NN
-- `4`: Skip if VX not equal NN
-- `5`: Skip if VX equal VY
-- `6`: Load
-- `7`: Add
-- `9`: Skip if VX not equal VY
-- `A`: Set I
-- `D`: Draw
