@@ -121,6 +121,10 @@ impl Cpu {
 
         match n {
             0 => self.v[x] = self.v[y],
+            1 => self.v[x] = self.v[x] | self.v[y],
+            2 => self.v[x] = self.v[x] & self.v[y],
+            3 => self.v[x] = self.v[x] ^ self.v[y],
+            4 => self.v[x] = self.v[x].wrapping_add(self.v[y]),
             _ => println!("not a proper opcode"),
         }
     }
