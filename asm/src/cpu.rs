@@ -125,9 +125,18 @@ impl Cpu {
             2 => self.v[x] = self.v[x] & self.v[y],
             3 => self.v[x] = self.v[x] ^ self.v[y],
             4 => self.v[x] = self.v[x].wrapping_add(self.v[y]),
-
             5 => self.v[x] = self.v[x].wrapping_sub(self.v[y]),
+            6 => {
+                let value = self.v[y];
+                self.v[x] = value >> 1;
+                self.v[0xF] = value & 1;
+            }
             7 => self.v[x] = self.v[y].wrapping_sub(self.v[x]),
+            0xE => {
+                let value = self.v[y];
+                self.v[x] = value << 1;
+                self.v[0xF] = value >> 7;
+            }
             _ => println!("not a proper opcode"),
         }
     }
