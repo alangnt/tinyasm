@@ -125,6 +125,9 @@ impl Cpu {
             2 => self.v[x] = self.v[x] & self.v[y],
             3 => self.v[x] = self.v[x] ^ self.v[y],
             4 => self.v[x] = self.v[x].wrapping_add(self.v[y]),
+
+            5 => self.v[x] = self.v[x].wrapping_sub(self.v[y]),
+            7 => self.v[x] = self.v[y].wrapping_sub(self.v[x]),
             _ => println!("not a proper opcode"),
         }
     }
