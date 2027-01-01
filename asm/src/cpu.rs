@@ -116,6 +116,15 @@ impl Cpu {
         self.v[usize::from(index)] = self.v[usize::from(index)].wrapping_add(byte);
     }
 
+    fn execute_8(&mut self, opcode: u16) {
+        let (x, y, n) = self.get_opcode_xyn(opcode);
+
+        match n {
+            0 => self.v[x] = self.v[y],
+            _ => println!("not a proper opcode"),
+        }
+    }
+
     fn execute_9(&mut self, opcode: u16) {
         let (x, y, _) = self.get_opcode_xyn(opcode);
         if self.v[x] != self.v[y] {
@@ -151,6 +160,7 @@ impl Cpu {
             0x5000 => self.execute_5(opcode),
             0x6000 => self.execute_6(opcode),
             0x7000 => self.execute_7(opcode),
+            0x8000 => self.execute_8(opcode),
             0x9000 => self.execute_9(opcode),
             0xA000 => self.execute_a(opcode),
             0xD000 => self.execute_d(opcode),
